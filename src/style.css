@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #8a151b;
+  --color-brand-red-light: #b01e25;
+  --color-brand-gold: #c5a880;
+  --color-brand-gold-light: #e4d5c2;
+  --color-brand-lime: #dfff00;
+  --color-brand-lime-light: #eaff54;
+  --color-brand-dark: #06080a;
+  --color-brand-slate: #0c1015;
+  --color-brand-slate-light: #161f28;
+  
+  --font-display: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-slide-up: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px rgba(197, 168, 128, 0.2), 0 0 20px rgba(197, 168, 128, 0.1);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(197, 168, 128, 0.4), 0 0 40px rgba(197, 168, 128, 0.2);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-slate-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold);
+}
+
+/* Base custom classes */
+body {
+  background-color: var(--color-brand-dark);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.serif-title {
+  font-family: var(--font-serif);
+}
+
+/* Premium glassmorphism card */
+.glass-card {
+  background: rgba(12, 16, 21, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card-gold {
+  background: rgba(12, 16, 21, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.glass-card-lime {
+  background: rgba(12, 16, 21, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(223, 255, 0, 0.15);
+}
+
+/* Custom background mesh */
+.mesh-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(138, 21, 27, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(223, 255, 0, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(197, 168, 128, 0.1) 0px, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glow lines */
+.glow-text-gold {
+  text-shadow: 0 0 10px rgba(197, 168, 128, 0.3);
+}
+
+.glow-text-lime {
+  text-shadow: 0 0 10px rgba(223, 255, 0, 0.3);
+}
+
+/* Tabs toggle styling */
+.active-tab-gold {
+  background-color: var(--color-brand-gold);
+  color: var(--color-brand-dark);
+  box-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
+}
+
+.active-tab-lime {
+  background-color: var(--color-brand-lime);
+  color: var(--color-brand-dark);
+  box-shadow: 0 0 15px rgba(223, 255, 0, 0.4);
+}
