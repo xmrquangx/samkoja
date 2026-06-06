@@ -261,7 +261,7 @@ function initOrderForm() {
         const zaloText = encodeURIComponent(
           `Chào SamKoja! Tôi tên là ${name} (${phone}). Tôi muốn đăng ký tư vấn và mua sản phẩm: ${product}. Địa chỉ: ${address || 'Không ghi rõ'}. Ghi chú: ${notes || 'Không có'}`
         );
-        const zaloPhone = '0935579989'; // Hot line or admin phone number to chat
+        const zaloPhone = '0985374273'; // Hot line or admin phone number to chat
         const zaloLink = `https://zalo.me/${zaloPhone}?text=${zaloText}`;
 
         // Update modal content
@@ -308,7 +308,7 @@ function initOrderForm() {
  */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
+    anchor.addEventListener('click', function (e) {
       e.preventDefault();
       const targetId = this.getAttribute('href');
       const targetElement = document.querySelector(targetId);
