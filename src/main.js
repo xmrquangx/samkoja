@@ -166,6 +166,22 @@ function initOrderForm() {
   const successDetails = document.getElementById('success-details');
   const successZaloLink = document.getElementById('success-zalo-link');
 
+  // Handle Zalo button auto-copy
+  if (successZaloLink) {
+    successZaloLink.addEventListener('click', () => {
+      const copyText = successZaloLink.getAttribute('data-copy-text');
+      if (copyText) {
+        navigator.clipboard.writeText(copyText)
+          .then(() => {
+            alert('Đã tự động sao chép thông tin đơn hàng! Bạn chỉ cần Dán (Ctrl+V hoặc nhấn giữ chọn Dán) vào khung chat Zalo để gửi.');
+          })
+          .catch(err => {
+            console.error('Không thể tự động sao chép:', err);
+          });
+      }
+    });
+  }
+
   // Quick select buttons from product cards
   const selectPremium20Btn = document.getElementById('select-premium-20');
   const selectPremium60Btn = document.getElementById('select-premium-60');
@@ -290,12 +306,13 @@ function initOrderForm() {
 
       // Simulate a small delay for transitions and show success modal
       setTimeout(() => {
-        // Prepare Zalo pre-filled text
-        const zaloText = encodeURIComponent(
-          `Chào SamKoja! Tôi tên là ${name} (${phone}). Tôi muốn đăng ký tư vấn và mua sản phẩm: ${product}. Địa chỉ: ${address || 'Không ghi rõ'}. Ghi chú: ${notes || 'Không có'}`
-        );
         const zaloPhone = '0935579989'; // Hot line admin phone number to chat
-        const zaloLink = `https://zalo.me/${zaloPhone}?text=${zaloText}`;
+        const copyText = `Chào SamKoja! Tôi muốn đặt hàng:\n` +
+                         `- Họ tên: ${name}\n` +
+                         `- Số điện thoại: ${phone}\n` +
+                         `- Sản phẩm: ${product}\n` +
+                         `- Địa chỉ: ${address || 'Không ghi rõ'}\n` +
+                         `- Ghi chú: ${notes || 'Không có'}`;
 
         // Update modal content
         if (successDetails) {
@@ -310,7 +327,8 @@ function initOrderForm() {
         }
 
         if (successZaloLink) {
-          successZaloLink.href = zaloLink;
+          successZaloLink.href = `https://zalo.me/${zaloPhone}`;
+          successZaloLink.setAttribute('data-copy-text', copyText);
         }
 
         // Show Success Modal
