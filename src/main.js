@@ -236,10 +236,43 @@ function initOrderForm() {
         return;
       }
 
+      // Prepare Telegram message details
+      const botToken = '8491108915:AAG_xabe5_G0yH9o8Gve1gk_GJZuuOElOFE';
+      const chatId = '868856009';
+      
+      const messageText = `<b>🔔 ĐƠN HÀNG MỚI - SAMKOJA.SHOP</b>\n` +
+                          `----------------------------------\n` +
+                          `👤 <b>Khách hàng:</b> ${name}\n` +
+                          `📞 <b>Số điện thoại:</b> ${phone}\n` +
+                          `📦 <b>Sản phẩm:</b> ${product}\n` +
+                          `📍 <b>Địa chỉ:</b> ${address || 'Không ghi rõ (gọi điện xác nhận)'}\n` +
+                          `💬 <b>Ghi chú:</b> ${notes || 'Không có'}\n` +
+                          `----------------------------------\n` +
+                          `📅 <i>Thời gian: ${new Date().toLocaleString('vi-VN')}</i>`;
+
+      // Send to Telegram in background
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: messageText,
+          parse_mode: 'HTML'
+        })
+      })
+      .then(response => {
+        if (!response.ok) {
+          console.error('Telegram API error:', response.statusText);
+        }
+      })
+      .catch(error => {
+        console.error('Telegram fetch error:', error);
+      });
+
       // Show sending state
       submitBtn.disabled = true;
       const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Đang xử lý...';
+      submitBtn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Đang gửi yêu cầu...';
 
       // Store lead in localStorage
       const leadData = {
@@ -255,13 +288,13 @@ function initOrderForm() {
       existingLeads.push(leadData);
       localStorage.setItem('samkoja_leads', JSON.stringify(existingLeads));
 
-      // Simulate network request to Telegram or webhook
+      // Simulate a small delay for transitions and show success modal
       setTimeout(() => {
         // Prepare Zalo pre-filled text
         const zaloText = encodeURIComponent(
           `Chào SamKoja! Tôi tên là ${name} (${phone}). Tôi muốn đăng ký tư vấn và mua sản phẩm: ${product}. Địa chỉ: ${address || 'Không ghi rõ'}. Ghi chú: ${notes || 'Không có'}`
         );
-        const zaloPhone = '0985374273'; // Hot line or admin phone number to chat
+        const zaloPhone = '0935579989'; // Hot line admin phone number to chat
         const zaloLink = `https://zalo.me/${zaloPhone}?text=${zaloText}`;
 
         // Update modal content
@@ -290,7 +323,7 @@ function initOrderForm() {
         form.reset();
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
-      }, 1500);
+      }, 1000);
     });
   }
 
